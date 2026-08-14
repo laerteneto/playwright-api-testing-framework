@@ -1,0 +1,13 @@
+#!/bin/sh
+set -e
+
+. "$(dirname "$0")/common.sh"
+
+# $1 is the command that triggered the rewrite (rebase or amend)
+# Only act on rebase; amend rarely changes dependencies
+if [ "$1" = "rebase" ] && git diff ORIG_HEAD HEAD --name-only | grep -q "pnpm-lock.yaml"; then
+    printf '\n📦 pnpm-lock.yaml changed — reinstalling dependencies...\n'
+    # Strict policy: fail if pnpm is unavailable to avoid inconsistent environments.
+    pnpm install --frozen-lockfile
+    printf '✅ Dependencies up to date.\n\n'
+fi

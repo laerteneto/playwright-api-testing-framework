@@ -1,0 +1,11 @@
+#!/bin/sh
+set -e
+
+. "$(dirname "$0")/common.sh"
+
+printf '🚀 Running pre-push verification...\n\n'
+
+# Final quality gate before code goes to remote — runs all verification checks
+pnpm verify:all
+
+printf '\n✅ All checks passed! Pushing...\n\n'

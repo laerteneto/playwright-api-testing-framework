@@ -1,0 +1,13 @@
+#!/bin/sh
+set -e
+
+. "$(dirname "$0")/common.sh"
+
+# $3 is 1 for branch checkout, 0 for file checkout — skip file checkouts
+# $1 is the previous HEAD; skip diff when there is no previous commit (null hash)
+if [ "$3" = "1" ] && [ "$1" != "0000000000000000000000000000000000000000" ] && git diff --name-only "$1" "$2" 2>/dev/null | grep -q "pnpm-lock.yaml"; then
+    printf '\n📦 pnpm-lock.yaml changed — reinstalling dependencies...\n'
+    # Strict policy: fail if pnpm is unavailable to avoid inconsistent environments.
+    pnpm install --frozen-lockfile
+    printf '✅ Dependencies up to date.\n\n'
+fi

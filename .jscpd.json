@@ -1,0 +1,20 @@
+{
+  "threshold": 5,
+  "minLines": 4,
+  "minTokens": 20,
+  "reporters": ["html", "consoleFull"],
+  "gitignore": true,
+  "output": "./reports/jscpd",
+  "ignore": [
+    "**/node_modules/**",
+    "**/playwright-report/**",
+    "**/test-results/**",
+    "**/reports/**",
+    "**/dist/**",
+    "**/build/**",
+    "pnpm-lock.yaml",
+    "response-schemas/**",
+    ".github/**",
+    "tests/**"
+  ]
+}

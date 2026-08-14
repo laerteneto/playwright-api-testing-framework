@@ -1,0 +1,69 @@
+# Dependabot configuration
+# Automatically creates pull requests to keep dependencies up to date
+# Learn more: https://docs.github.com/en/code-security/dependabot
+
+version: 2
+updates:
+  # Enable version updates for npm dependencies
+  - package-ecosystem: 'npm'
+    directory: '/'
+    target-branch: 'develop'
+    schedule:
+      interval: 'daily'
+      time: '09:00'
+      timezone: 'Europe/Lisbon'
+    # Limit the number of open pull requests for dependency updates
+    open-pull-requests-limit: 1
+    # Delay version-update PRs until releases are older than the pnpm
+    # minimumReleaseAge supply-chain window (avoids ERR_PNPM_MINIMUM_RELEASE_AGE_VIOLATION).
+    # Applies to version updates only; security updates are exempt.
+    cooldown:
+      default-days: 7
+    # Add labels to pull requests for dependencies
+    labels:
+      - 'dependencies'
+      - 'automated'
+    # Increase the version requirements for dependencies
+    versioning-strategy: increase
+    # Group dependency updates by type
+    groups:
+      playwright:
+        patterns:
+          - '@playwright/*'
+      typescript:
+        patterns:
+          - 'typescript*'
+          - '@types/*'
+      eslint:
+        patterns:
+          - 'eslint*'
+          - '@typescript-eslint/*'
+      development:
+        patterns:
+          - 'prettier'
+          - 'husky'
+          - 'lint-staged'
+          - 'rimraf'
+    # Commit message prefix
+    commit-message:
+      prefix: 'chore'
+      include: 'scope'
+
+  # Enable version updates for GitHub Actions
+  - package-ecosystem: 'github-actions'
+    directory: '/'
+    target-branch: 'develop'
+    schedule:
+      interval: 'daily'
+      time: '10:00'
+      timezone: 'Europe/Lisbon'
+    # Let releases settle before opening PRs (consistency with the npm ecosystem).
+    cooldown:
+      default-days: 7
+    labels:
+      - 'dependencies'
+      - 'github-actions'
+      - 'automated'
+    commit-message:
+      prefix: 'ci'
+      include: 'scope'

@@ -1,0 +1,13 @@
+#!/bin/sh
+set -e
+
+. "$(dirname "$0")/common.sh"
+
+# Re-install dependencies only when pnpm-lock.yaml changed (e.g. after git pull/merge).
+# This avoids unnecessary overhead on every hook run.
+if git diff-tree -r --name-only --no-commit-id ORIG_HEAD HEAD | grep -q "pnpm-lock.yaml"; then
+    printf '\n📦 pnpm-lock.yaml changed — reinstalling dependencies...\n'
+    # Strict policy: fail if pnpm is unavailable to avoid inconsistent environments.
+    pnpm install --frozen-lockfile
+    printf '✅ Dependencies up to date.\n\n'
+fi

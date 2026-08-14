@@ -1,0 +1,39 @@
+#!/bin/sh
+set -e
+
+. "$(dirname "$0")/common.sh"
+
+printf '🔍 Running pre-commit checks...\n'
+
+# If eslint.config.mjs is staged, the cache is stale — delete it and run a
+# full lint so the new config is validated against the entire codebase before
+# the commit lands.  This blocks the commit if any file violates the new rules.
+if git diff --cached --name-only | grep -q "eslint.config.mjs"; then
+    printf '\n⚠️  eslint.config.mjs changed — clearing .eslintcache and running full lint...\n'
+    rm -f .eslintcache
+    pnpm lint
+fi
+
+# Run lint-staged (will format and lint only staged files)
+pnpm exec lint-staged
+
+# Run Prettier format check on all files
+printf '\n📝 Running Prettier format check...\n'
+pnpm format:check
+
+# TS compiler check
+printf '\n📝 Type checking...\n'
+pnpm compile
+
+# Run spell check
+printf '\n📖 Running spell check...\n'
+pnpm spell-check
+
+printf '\n📋 JSCPD checking...\n'
+pnpm jscpd
+
+# Run markdown linting
+printf '\n📄 Running markdown linting...\n'
+pnpm lint:markdown
+
+printf '\n✅ Pre-commit checks passed!\n\n'

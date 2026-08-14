@@ -1,0 +1,18 @@
+# Playwright Specific
+node_modules/
+test-results/
+playwright-report/
+.playwright-cli/
+
+# jscpd
+reports/jscpd/
+
+# Lock files (auto-generated)
+pnpm-lock.yaml
+
+# System Files
+.DS_Store
+Thumbs.db
+
+# Docs — manually formatted, Prettier table padding conflicts with compact style
+docs/

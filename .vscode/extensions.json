@@ -1,0 +1,23 @@
+{
+  "recommendations": [
+    "vivaxy.vscode-conventional-commits",
+    "alexkrechik.cucumberautocomplete",
+    "bierner.markdown-mermaid",
+    "cucumberopen.cucumber-official",
+    "davidanson.vscode-markdownlint",
+    "dbaeumer.vscode-eslint",
+    "donjayamanne.githistory",
+    "eamodio.gitlens",
+    "esbenp.prettier-vscode",
+    "christian-kohler.path-intellisense",
+    "github.copilot-chat",
+    "github.vscode-github-actions",
+    "mechatroner.rainbow-csv",
+    "ms-azuretools.vscode-docker",
+    "ms-playwright.playwright",
+    "sonarsource.sonarlint-vscode",
+    "streetsidesoftware.code-spell-checker",
+    "vscode-icons-team.vscode-icons",
+    "yzhang.markdown-all-in-one"
+  ]
+}
