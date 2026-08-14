@@ -52,6 +52,20 @@ Run against a different environment:
 TEST_ENV=qa pnpm test
 ```
 
+## API Under Test
+
+This framework tests the **Conduit API**:
+
+| Environment | API URL                                                                                |
+| ----------- | -------------------------------------------------------------------------------------- |
+| **dev**     | [https://conduit-api.bondaracademy.com/api](https://conduit-api.bondaracademy.com/api) |
+| **qa**      | [https://conduit-api.bondaracademy.com/api](https://conduit-api.bondaracademy.com/api) |
+| **prod**    | [https://conduit-api.bondaracademy.com/api](https://conduit-api.bondaracademy.com/api) |
+
+The website that consumes this API is located at [https://conduit.bondaracademy.com](https://conduit.bondaracademy.com).
+
+By default, tests run against the **dev** environment. Set `TEST_ENV` to switch environments.
+
 ## Documentation
 
 - [docs/index.md](docs/index.md) for framework documentation and navigation.
