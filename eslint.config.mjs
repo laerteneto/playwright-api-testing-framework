@@ -143,9 +143,6 @@ export default [
           'features/**/': 'KEBAB_CASE',
           'config/**/': 'KEBAB_CASE',
         },
-        {
-          ignoreMiddleExtensions: true,
-        },
       ],
       'check-file/filename-blocklist': [
         'error',

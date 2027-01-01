@@ -16,3 +16,5 @@ Thumbs.db
 
 # Docs — manually formatted, Prettier table padding conflicts with compact style
 docs/
+# Their header is not valid front matter (no closing ---), so Prettier rewrites the opening --- as ***
+.github/agents/*.agent.md

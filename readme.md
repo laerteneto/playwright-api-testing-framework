@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Playwright-1.62-45BA4B?style=for-the-badge&logo=playwright&logoColor=white" alt="Playwright">
+  <img src="https://img.shields.io/badge/Playwright-1.66-45BA4B?style=for-the-badge&logo=playwright&logoColor=white" alt="Playwright">
   <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript">
 </p>
 
@@ -65,6 +65,15 @@ This framework tests the **Conduit API**:
 The website that consumes this API is located at [https://conduit.bondaracademy.com](https://conduit.bondaracademy.com).
 
 By default, tests run against the **dev** environment. Set `TEST_ENV` to switch environments.
+
+## Continuous Integration
+
+| Workflow          | When                        | What it runs                                                           |
+| ----------------- | --------------------------- | ---------------------------------------------------------------------- |
+| **Run API Tests** | Pull requests and pushes    | Quality gates and every test                                           |
+| **Nightly**       | Monday to Friday, 03:00 UTC | Every test (2 retries) and a dependency audit (high and critical only) |
+
+Both need the `USER_EMAIL` and `USER_PASSWORD` repository secrets.
 
 ## Documentation
 
