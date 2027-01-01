@@ -7,7 +7,6 @@ updates:
   # Enable version updates for npm dependencies
   - package-ecosystem: 'npm'
     directory: '/'
-    target-branch: 'develop'
     schedule:
       interval: 'daily'
       time: '09:00'
@@ -52,7 +51,6 @@ updates:
   # Enable version updates for GitHub Actions
   - package-ecosystem: 'github-actions'
     directory: '/'
-    target-branch: 'develop'
     schedule:
       interval: 'daily'
       time: '10:00'
